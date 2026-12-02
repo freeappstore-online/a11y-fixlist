@@ -51,13 +51,22 @@ export function IssueList({ issues, jumpToIssue }: IssueListProps) {
 				}}
 			/>
 			<section className="space-y-4">
-				{filteredIssues.map((filteredIssue) => (
-					<Issue
-						key={filteredIssue.id}
-						issue={filteredIssue}
-						jumpToIssue={jumpToIssue}
-					/>
-				))}
+				{filteredIssues.length === 0 ? (
+					<div className="text-center py-6" role="status">
+						<p className="bold">No issues match the selected filters.</p>
+						<p className="my-2">
+							Reset the filters to view all issues.
+						</p>
+					</div>
+				) : (
+					filteredIssues.map((filteredIssue) => (
+						<Issue
+							key={filteredIssue.id}
+							issue={filteredIssue}
+							jumpToIssue={jumpToIssue}
+						/>
+					))
+				)}
 			</section>
 		</>
 	);
